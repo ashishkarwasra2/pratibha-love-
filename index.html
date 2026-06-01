@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url('her-photo.jpg') center/cover no-repeat;
+font-family:Arial,sans-serif;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.4);
+}
+
+.message{
+position:relative;
+z-index:2;
+text-align:center;
+color:white;
+}
+
+h1{
+font-size:4rem;
+animation:pulse 2s infinite;
+}
+
+p{
+font-size:1.5rem;
+}
+
+.heart{
+position:absolute;
+color:pink;
+font-size:30px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="message">
+<h1>I LOVE YOU ❤️</h1>
+<p>You are the most beautiful part of my life 💋💕</p>
+</div>
+
+<script>
+for(let i=0;i<50;i++){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML=Math.random()>0.5?"❤️":"💋";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
